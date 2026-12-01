@@ -4,7 +4,6 @@ format = """
 $username@$os.$shell\
 $directory\
 [$git_branch$git_status$git_state$git_commit](fg:color_orange) \
-$c$python$rust$golang$nodejs$deno$java$haskell\
 $memory_usage\
 $cmd_duration\
 $line_break$character"""
@@ -35,11 +34,8 @@ format = "[$name]($style)"
 
 [shell]
 disabled = false
-bash_indicator = "[bash](#a593e0)"
+bash_indicator = "[bash](color_blue)"
 fish_indicator = "[fish](#a593e0)"
-zsh_indicator = "[zsh](#fff1b9)"
-powershell_indicator = "[pwsh](#f7aa97)"
-nu_indicator = "[nu](#f7aa97)"
 cmd_indicator = "[cmd](#color_aqua)"
 
 [username]
@@ -52,8 +48,6 @@ format = '[$user]($style)'
 [directory]
 read_only = ""
 truncation_length = 2
-# 現在いるgitレポジトリのルートを切り捨てるかどうか(デフォルト: true)
-truncate_to_repo = true
 truncation_symbol = "…/"
 home_symbol = '~'
 
@@ -64,11 +58,6 @@ home_symbol = '~'
 "Pictures" = " "
 "Developer" = "󰲋 "
 ".config" = ""
-"INIAD2025" = " "
-"INIAD2026" = " "
-"spring" = "󰹦"
-"winter" = ""
-
 
 [git_branch]
 symbol = ""
@@ -84,45 +73,6 @@ commit_hash_length = 4
 format = '\([$state( $progress_current/$progress_total)]($style)\)'
 [git_status]
 format = '([\[$all_status$ahead_behind\]]($style))'
-
-[nodejs]
-symbol = ""
-format = '$symbol$version '
-version_format = 'v${major}'
-detect_files = ['package.json', '.node-version', '!bunfig.toml', '!bun.lockb']
-
-[bun]
-symbol = ''
-format = '[$symbol]($style) '
-
-[c]
-symbol = ""
-format = '[$symbol]($style)$version '
-version_format = 'v${major}'
-
-[python]
-symbol = ""
-format = '[$symbol]($style)$version[$virtualenv](green) '
-version_format = 'v${major}.${minor}'
-
-[rust]
-symbol = ""
-format = '[$symbol]($style)$version '
-version_format = 'v${major}.${minor}'
-
-[golang]
-symbol = ""
-format = '[$symbol]($style)$version '
-version_format = 'v${major}.${minor}'
-
-[java]
-symbol = ""
-format = '[$symbol]($style)$version'
-version_format = 'v${major}'
-
-[haskell]
-symbol = ""
-format = '[$symbol$version]($style)'
 
 [time]
 disabled = true
