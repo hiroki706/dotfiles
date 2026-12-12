@@ -21,6 +21,7 @@ lazydocker = "latest"
 claude = "latest"
 ruff = "latest"
 go = "latest"
+agy = "latest"
 
 [env]
 EDITOR = "nvim"
