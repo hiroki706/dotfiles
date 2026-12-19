@@ -9,7 +9,7 @@ end
 set fish_greeting
 # エイリアス
 abbr -a lg lazygit
-abbr -a oc opencode
+abbr -a v nvim
 alias mr='mise r'
 # alias fd='fdfind'
 alias ls='eza -a --group-directories-first --icons=auto'

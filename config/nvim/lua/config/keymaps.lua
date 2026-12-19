@@ -1,16 +1,11 @@
--- Keymaps are automatically loaded on the VeryLazy event
--- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
--- Add any additional keymaps here
 local map = vim.keymap.set
--- Ctrl+s: 保存, Ctrl+c: 終了, Ctrl+w: タブ閉じ, Alt+j: ノーマルモード
-map({"n", "i"}, "<C-s>", "<cmd>w<cr>", { desc = "Save file" })
-
+-- Ctrl+s: 保存, Ctrl+c: 終了, Ctrl+w: タブ閉じ, Alt+q: ノーマルモード
+map({ "n", "i" }, "<C-s>", "<cmd>w<cr>", { desc = "Save file" })
 map("n", "<C-c>", "<cmd>qa<cr>", { desc = "Quit Neovim" })
-
 map("n", "<C-w>", "<cmd>lua Snacks.bufdelete()<cr>", { desc = "Close Buffer" })
-
-map("i", "<M-j>", "<Esc>", { silent = true })
-
+map({ "i", "v" }, "<M-q>", "<Esc>", { silent = true, desc = "Normal mode" })
+map("c", "<M-q>", "<C-c>", { silent = true, desc = "Cancel command" })
+map("t", "<M-q>", [[<C-\><C-n>]], { silent = true, desc = "Normal mode" })
 
 -- 挿入モードの ↑↓ も見た目の行単位で動かす（補完メニューが出ているときはそちらを優先）
 map("i", "<Down>", function() return vim.fn.pumvisible() == 1 and "<Down>" or "<C-o>gj" end, { expr = true })

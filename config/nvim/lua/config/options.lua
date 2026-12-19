@@ -16,6 +16,6 @@ vim.g.autoformat = false
 -- スペルチェック無効化
 vim.opt.spell = false
 
--- 行頭/行末で ←→ を押すと前後の行へ移る
-vim.opt.whichwrap:append("<,>,[,]")
+-- 行頭/行末で ←→ や a/d（h/l）を押すと前後の行へ移る
+vim.opt.whichwrap:append("<,>,[,],h,l")
 
